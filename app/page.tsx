@@ -1,3 +1,5 @@
+import { ScrollPortfolio } from "@/components/sections/scroll-portfolio";
+import { posts } from "@/lib/blog";
 import { ClientMarquee } from "@/components/sections/client-marquee";
 import Image from "next/image";
 import { Header } from "@/components/layout/header";
@@ -40,7 +42,7 @@ export default function Home() {
       <div id="home" className="page-shell">
         <Header />
         <main id="main">
-          <section className="hero" aria-labelledby="hero-title">
+          <div className="hero-scroll"><section className="hero" aria-labelledby="hero-title">
             <HeroVideo src={site.showreel} />
             <div className="hero-shade" />
             <div className="hero-content">
@@ -48,7 +50,7 @@ export default function Home() {
                 <span /> REAL ESTATE VIDEO EDITING &amp; BEYOND
               </span>
               <h1 id="hero-title">
-                Visuals that
+                Visuals that{" "}
                 <br />
                 move <em>people.</em>
               </h1>
@@ -75,7 +77,10 @@ export default function Home() {
               01 — EDIFX
             </span>
           </section>
-          <section className="studio-manifesto section" data-reveal><span className="eyebrow">WHY EDIFX</span><h2>More than an edit.<br /><span>A feeling that stays.</span></h2><p>Your footage has a story. We find the rhythm, the detail and the emotion that bring it to life.</p><a className="text-link" href="/portfolio">Discover our work ↗</a></section>
+          </div>
+          <section className="studio-manifesto section"><span className="eyebrow">Why EDIFX</span><div><h2 data-ink>Your footage has a story. Let’s find what moves people. Thoughtful editing, a clear vision and a creative partner by your side.</h2><a className="text-link" href="/portfolio">Discover our work ↗</a></div></section>
+          <section className="story-collage" aria-label="The art of editing"><h2 data-reveal>This is more than<br />video editing.</h2><div className="story-photos">{["interior", "creator", "event", "product"].map((image,i) => <div className={`story-photo story-photo-${i}`} data-parallax={i % 2 ? "-0.1" : "0.12"} key={image}><Image src={`/images/${image}.jpg`} alt={["Light-filled architectural interior", "Creator at work", "A live event", "Product detail"][i]} fill sizes="(max-width:700px) 40vw, 24vw" /></div>)}</div><p data-ink>It’s about atmosphere. Connection. A different perspective. We turn the moments you capture into stories worth watching.</p></section>
+          <ScrollPortfolio />
           <section className="audience" aria-label="Who we work with">
             <span>
               MADE FOR PEOPLE{" "}
@@ -112,64 +117,8 @@ export default function Home() {
                 Visuals that do more than look good.
               </p>
             </div>
-            <div className="services-grid">
-              <a className="service-main" href="/portfolio#real-estate-video-editing" data-reveal>
-                <Image
-                  src="/images/property.jpg"
-                  alt="Architectural exterior of a modern white villa and pool"
-                  fill
-                  sizes="(max-width: 768px) 100vw, 50vw"
-                />
-                <div className="service-main-overlay" />
-                <span className="service-tag">
-                  <Icon name="building" /> OUR SPECIALTY
-                </span>
-                <div className="service-main-copy">
-                  <span className="eyebrow">SPACES THAT SPEAK.</span>
-                  <h3>
-                    Real Estate
-                    <br />
-                    Video Editing
-                  </h3>
-                  <p>
-                    Turn spaces into stories. Cinematic property films that make
-                    a lasting first impression.
-                  </p>
-                  <span className="text-link">
-                    Explore the collection <Icon name="arrow" />
-                  </span>
-                </div>
-              </a>
-              <div className="service-list">
-                {services.map((service, i) => (
-                  <a
-                    href={`/portfolio#${service.slug}`}
-                    className="service-card"
-                    key={service.title}
-                    data-reveal
-                    data-delay={i * 70}
-                  >
-                    <span className="service-icon">
-                      <Icon name={service.icon} />
-                    </span>
-                    <div>
-                      <h3>{service.title}</h3>
-                      <p>{service.description}</p>
-                    </div>
-                    <Icon name="arrow" className="service-arrow" />
-                  </a>
-                ))}
-              </div>
-            </div>
-            <div className="service-footnote">
-              <Icon name="film" />
-              <p>
-                Big stories. Small screens.{" "}
-                <span>
-                  We also create social media reels that stop the scroll.
-                </span>
-              </p>
-            </div>
+            <div className="editorial-services">{[{title:"Real Estate",slug:"real-estate-video-editing",description:"Make every space feel like a possibility. Cinematic pacing, natural color and a story that brings the property to life."}, ...services].map((service,i) => <a className="editorial-service" href={`/portfolio#${service.slug}`} key={service.slug}><span className="service-number">{i+1}</span><p>{service.description}</p><h3>{service.title.replace(" Video Editing", "").replace(" Videos", "").replace(" Creation", "")}</h3><span className="editorial-service-arrow" aria-hidden="true">↗</span></a>)}</div>
+            <div className="service-outro"><p data-ink>From a single frame to the final film. We help your audience see it, feel it, and remember it.</p><a className="button secondary" href="/#contact">Start your story ↗</a></div>
           </section>
           <section className="section work-section" id="work">
             <Reels />
@@ -268,6 +217,7 @@ export default function Home() {
               before your project begins.
             </p>
           </section>
+          <section className="home-journal section"><div className="journal-heading"><h2>Behind<br /><span>the edit.</span></h2><div><p>Ideas, practical guides and a closer look at the craft of visual storytelling.</p><a className="button primary" href="/blog">Visit our blog ↗</a></div></div>{posts.slice(0,2).map(post => <article className="journal-row" key={post.slug}><div><span className="eyebrow">{post.category}</span><h3>{post.title}</h3><p>{post.excerpt}</p><a className="button secondary" href={`/blog/${post.slug}`}>Read more ↗</a></div><a className="journal-image" href={`/blog/${post.slug}`}><Image src={`/images/${post.image}.jpg`} alt={post.alt} fill sizes="(max-width:700px) 90vw, 50vw" /></a></article>)}</section>
           <section
             className="contact section"
             id="contact"

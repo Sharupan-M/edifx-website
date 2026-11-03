@@ -43,24 +43,45 @@ export function Effects() {
     };
     setup();
     media.addEventListener("change", setup);
+    const hero = document.querySelector<HTMLElement>(".hero");
+    const heroScroll = document.querySelector<HTMLElement>(".hero-scroll");
+    const layers = [...document.querySelectorAll<HTMLElement>("[data-parallax]")];
+    const ink = [...document.querySelectorAll<HTMLElement>("[data-ink]")];
     let frame = 0;
     const update = () => {
       cancelAnimationFrame(frame);
       frame = requestAnimationFrame(() => {
         const height = document.documentElement.scrollHeight - innerHeight;
-        const hero = document.querySelector<HTMLElement>(".hero");
-        if (hero) hero.style.setProperty("--hero-travel", media.matches ? "0px" : `${Math.min(scrollY * .18, 140)}px`);
+        if (hero && heroScroll) {
+          const distance = Math.max(1, heroScroll.offsetHeight - innerHeight);
+          const fraction = media.matches ? 0 : Math.max(0, Math.min(1, -heroScroll.getBoundingClientRect().top / distance));
+          hero.style.setProperty("--hero-progress", String(fraction));
+        }
+        layers.forEach(el => {
+          const rect = el.getBoundingClientRect();
+          const shift = media.matches ? 0 : Math.max(-90, Math.min(90, (innerHeight / 2 - rect.top - rect.height / 2) * Number(el.dataset.parallax)));
+          el.style.setProperty("--layer-y", `${shift}px`);
+        });
+        ink.forEach(el => {
+          const rect = el.getBoundingClientRect();
+          const fraction = media.matches ? 1 : Math.max(0, Math.min(1, (innerHeight * .88 - rect.top) / (innerHeight * .5)));
+          el.style.setProperty("--ink-progress", `${fraction * 100}%`);
+        });
         if (progress.current)
           progress.current.style.transform = `scaleX(${height > 0 ? scrollY / height : 0})`;
       });
     };
     window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    media.addEventListener("change", update);
     update();
     return () => {
       observer?.disconnect();
       animations.forEach((a) => a.cancel());
       media.removeEventListener("change", setup);
       window.removeEventListener("scroll", update);
+      window.removeEventListener("resize", update);
+      media.removeEventListener("change", update);
       cancelAnimationFrame(frame);
     };
   }, []);
