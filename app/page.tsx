@@ -48,9 +48,9 @@ export default function Home() {
                 <span /> REAL ESTATE VIDEO EDITING &amp; BEYOND
               </span>
               <h1 id="hero-title">
-                VISUALS THAT
+                Visuals that
                 <br />
-                MOVE <em>PEOPLE.</em>
+                move <em>people.</em>
               </h1>
               <p>
                 Cinematic video editing for real estate,
@@ -63,6 +63,7 @@ export default function Home() {
 
               </div>
             </div>
+            <div className="hero-outline" aria-hidden="true">EDIFX</div>
             <div className="hero-bottom">
               <span>THE ART OF EVERY FRAME.</span>
               <span className="hero-bottom-center">
@@ -74,6 +75,7 @@ export default function Home() {
               01 — EDIFX
             </span>
           </section>
+          <section className="studio-manifesto section" data-reveal><span className="eyebrow">WHY EDIFX</span><h2>More than an edit.<br /><span>A feeling that stays.</span></h2><p>Your footage has a story. We find the rhythm, the detail and the emotion that bring it to life.</p><a className="text-link" href="/portfolio">Discover our work ↗</a></section>
           <section className="audience" aria-label="Who we work with">
             <span>
               MADE FOR PEOPLE{" "}

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import localFont from "next/font/local";
 import { site } from "@/lib/site-config";
 import "./globals.css";
+import "./monochrome.css";
 const headingFont = localFont({
   src: [
     {path:"../public/fonts/poppins-latin-700-normal.woff2",weight:"700"},
@@ -45,7 +46,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={`${brandFont.variable} ${headingFont.variable}`}>
+    <html lang="en" suppressHydrationWarning className={`${brandFont.variable} ${headingFont.variable}`}>
       <body>
         {children}
         <noscript>

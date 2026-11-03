@@ -20,11 +20,11 @@ export function Effects() {
               animations.push(
                 el.animate(
                   [
-                    { opacity: 0, transform: "translateY(14px)" },
+                    { opacity: 0, transform: "translateY(48px)" },
                     { opacity: 1, transform: "translateY(0)" },
                   ],
                   {
-                    duration: 600,
+                    duration: 950,
                     delay: Math.min(Number(el.dataset.delay || 0), 180),
                     easing: "cubic-bezier(.2,.7,.3,1)",
                     fill: "backwards",
@@ -48,6 +48,8 @@ export function Effects() {
       cancelAnimationFrame(frame);
       frame = requestAnimationFrame(() => {
         const height = document.documentElement.scrollHeight - innerHeight;
+        const hero = document.querySelector<HTMLElement>(".hero");
+        if (hero) hero.style.setProperty("--hero-travel", media.matches ? "0px" : `${Math.min(scrollY * .18, 140)}px`);
         if (progress.current)
           progress.current.style.transform = `scaleX(${height > 0 ? scrollY / height : 0})`;
       });
