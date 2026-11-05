@@ -1,3 +1,4 @@
+import { TextReveal } from "@/components/motion/text-reveal";
 import { ScrollPortfolio } from "@/components/sections/scroll-portfolio";
 import { posts } from "@/lib/blog";
 import { ClientMarquee } from "@/components/sections/client-marquee";
@@ -49,10 +50,7 @@ export default function Home() {
               <span className="eyebrow hero-eyebrow">
                 <span /> REAL ESTATE VIDEO EDITING &amp; BEYOND
               </span>
-              <h1 id="hero-title">
-                Visuals that{" "}
-                <br />
-                move <em>people.</em>
+              <h1 id="hero-title"><TextReveal text={"Visuals that\nmove people."} />
               </h1>
               <p>
                 Cinematic video editing for real estate,
@@ -78,8 +76,11 @@ export default function Home() {
             </span>
           </section>
           </div>
-          <section className="studio-manifesto section"><span className="eyebrow">Why EDIFX</span><div><h2 data-ink>Your footage has a story. Let’s find what moves people. Thoughtful editing, a clear vision and a creative partner by your side.</h2><a className="text-link" href="/portfolio">Discover our work ↗</a></div></section>
-          <section className="story-collage" aria-label="The art of editing"><h2 data-reveal>This is more than<br />video editing.</h2><div className="story-photos">{["interior", "creator", "event", "product"].map((image,i) => <div className={`story-photo story-photo-${i}`} data-parallax={i % 2 ? "-0.1" : "0.12"} key={image}><Image src={`/images/${image}.jpg`} alt={["Light-filled architectural interior", "Creator at work", "A live event", "Product detail"][i]} fill sizes="(max-width:700px) 40vw, 24vw" /></div>)}</div><p data-ink>It’s about atmosphere. Connection. A different perspective. We turn the moments you capture into stories worth watching.</p></section>
+          <section className="studio-manifesto section"><span className="eyebrow">Why EDIFX</span><div><h2><TextReveal text="Your footage has a story. Let’s find what moves people. Thoughtful editing, a clear vision and a creative partner by your side." /></h2><a className="text-link" href="/portfolio">Discover our work ↗</a></div></section>
+          <section className="story-collage" aria-label="The art of editing"><h2><TextReveal text={"This is more than\nvideo editing."} /></h2><div className="story-photos">{["interior", "creator", "event", "product"].map((image,i) => <div className={`story-photo story-photo-${i}`} data-parallax={i % 2 ? "-0.1" : "0.12"} key={image}><Image src={`/images/${image}.jpg`} alt={["Light-filled architectural interior", "Creator at work", "A live event", "Product detail"][i]} fill sizes="(max-width:700px) 40vw, 24vw" /></div>)}</div><p><TextReveal text="It’s about atmosphere. Connection. A different perspective. We turn the moments you capture into stories worth watching." /></p></section>
+          <section className="section work-section" id="work">
+            <Reels />
+          </section>
           <ScrollPortfolio />
           <section className="audience" aria-label="Who we work with">
             <span>
@@ -119,9 +120,6 @@ export default function Home() {
             </div>
             <div className="editorial-services">{[{title:"Real Estate",slug:"real-estate-video-editing",description:"Make every space feel like a possibility. Cinematic pacing, natural color and a story that brings the property to life."}, ...services].map((service,i) => <a className="editorial-service" href={`/portfolio#${service.slug}`} key={service.slug}><span className="service-number">{i+1}</span><p>{service.description}</p><h3>{service.title.replace(" Video Editing", "").replace(" Videos", "").replace(" Creation", "")}</h3><span className="editorial-service-arrow" aria-hidden="true">↗</span></a>)}</div>
             <div className="service-outro"><p data-ink>From a single frame to the final film. We help your audience see it, feel it, and remember it.</p><a className="button secondary" href="/#contact">Start your story ↗</a></div>
-          </section>
-          <section className="section work-section" id="work">
-            <Reels />
           </section>
           <section className="section" id="process">
             <div className="section-heading" data-reveal>
