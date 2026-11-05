@@ -7,6 +7,7 @@ export function HeroVideo({ src }: { src: string }) {
   const video = useRef<HTMLVideoElement>(null);
   const [playing, setPlaying] = useState(false);
   const [failed, setFailed] = useState(false);
+  const [sceneFailed, setSceneFailed] = useState(false);
   useEffect(() => {
     const el = video.current;
     if (!el || !src) return;
@@ -24,7 +25,13 @@ export function HeroVideo({ src }: { src: string }) {
     else try { await el.play(); } catch { setFailed(true); }
   }
   return <>
-    <Image className="hero-image" src="/images/villa.jpg" alt="Contemporary villa framed by palms, with a tranquil swimming pool" fill sizes="100vw" preload />
+    {(!src || failed) && <div className="hero-scene" role="img" aria-label="Sunlit contemporary villa and turquoise pool, framed by palms beneath a soft blue sky">
+      {sceneFailed ? <Image className="hero-scene-fallback" src="/images/villa.jpg" alt="" fill sizes="100vw" priority /> : <>
+        <div className="hero-depth-layer hero-depth-sky"><Image src="/images/hero/sky.png" alt="" fill sizes="100vw" priority onError={() => setSceneFailed(true)} /></div>
+        <div className="hero-depth-layer hero-depth-villa"><Image src="/images/hero/villa-cutout.png" alt="" fill sizes="100vw" priority onError={() => setSceneFailed(true)} /></div>
+        <div className="hero-depth-layer hero-depth-palms"><Image src="/images/hero/palms.png" alt="" fill sizes="100vw" onError={() => setSceneFailed(true)} /></div>
+      </>}
+    </div>}
     {src && !failed && <video ref={video} className="hero-image hero-video" src={src} muted loop playsInline preload="none" poster="/images/villa.jpg" aria-label="EDIFX showreel" onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} onError={() => setFailed(true)} />}
     {src && !failed && <button className="hero-video-control" onClick={toggle} aria-label={playing ? "Pause showreel" : "Play showreel"}>{playing ? <Pause size={17} /> : <Play size={17} />}<span>{playing ? "Pause" : "Play"}</span></button>}
   </>;

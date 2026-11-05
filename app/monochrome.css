@@ -252,3 +252,24 @@ footer { padding-top:70px; }
 
 .hero-content h1 { font-size:clamp(48px,6.7vw,102px); }
 @media(max-width:600px) { .hero-content h1 { font-size:48px; } }
+
+/* Registered image planes: transparent roofline and foliage reveal the slow sky. */
+.hero-scene { position:absolute; inset:0; overflow:hidden; pointer-events:none; background:#e6f1f5; --depth-distance:1; }
+.hero-depth-layer { position:absolute; inset:-7%; will-change:transform; }
+.hero-depth-layer img,.hero-scene-fallback { object-fit:cover; object-position:center 60%; }
+.hero-depth-sky { transform:translate3d(0,calc(var(--hero-progress,0) * -30px * var(--depth-distance)),0) scale(1.02); }
+.hero-depth-villa { transform:translate3d(0,calc(var(--hero-progress,0) * -115px * var(--depth-distance)),0) scale(calc(1.02 + var(--hero-progress,0) * .035)); transform-origin:50% 65%; }
+.hero-depth-palms { inset:-12% -8%; transform:translate3d(0,calc(var(--hero-progress,0) * -225px * var(--depth-distance)),0) scale(calc(1.05 + var(--hero-progress,0) * .07)); transform-origin:50% 100%; }
+.hero-depth-palms img { object-fit:fill; }
+.hero-scroll .hero-shade { z-index:1; pointer-events:none; background:linear-gradient(#ffffff85 0%,#ffffff60 30%,transparent 58%,transparent 80%,#fff 100%); }
+.hero-scroll .hero-content { z-index:3; }
+.hero-outline { z-index:2; pointer-events:none; }
+.hero-bottom { z-index:4; pointer-events:none; }
+.hero-video-control { z-index:5; }
+@media(max-width:700px) { .hero-scene { --depth-distance:.5; } .hero-depth-layer img { object-position:52% 60%; } .hero-depth-palms { inset:-10% -26%; opacity:.85; } }
+@media(prefers-reduced-motion:reduce) { .hero-depth-layer { transform:none; will-change:auto; } }
+/* Overscan keeps the lower image edges outside the viewport at maximum travel. */
+.hero-depth-villa { bottom:-18%; }
+.hero-depth-palms { bottom:-32%; }
+.hero-scroll .hero-content { animation:none; }
+@media(max-width:700px) { .hero-depth-palms { bottom:-26%; } }
