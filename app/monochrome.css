@@ -281,3 +281,22 @@ footer { padding-top:70px; }
 .hero-content h1:has(.reveal-text) { animation:none; }
 h2 .reveal-text, h2 .reveal-text span,.studio-manifesto h2 .reveal-text span { color:inherit; background:none; -webkit-text-fill-color:currentColor; }
 @media(prefers-reduced-motion:reduce) { .reveal-word-inner { transform:none !important; opacity:1 !important; } }
+
+/* Edge-to-edge navigation, blended to the section crossing its centre line. */
+.header,.header.header-compact {
+  --nav-bg:rgb(255 255 255 / 92%); --nav-ink:#111; --nav-border:rgb(0 0 0 / 12%); --nav-button:#111; --nav-button-ink:#fff;
+  left:0; right:0; transform:none; width:100%; max-width:none; padding-inline:5%;
+  background:var(--nav-bg); color:var(--nav-ink); border-bottom:1px solid var(--nav-border);
+  transition:background-color .55s ease,color .55s ease,border-color .55s ease,height .35s ease;
+}
+.header[data-theme="soft"] { --nav-bg:rgb(242 242 242 / 94%); }
+.header[data-theme="dark"] { --nav-bg:rgb(21 23 23 / 94%); --nav-ink:#fff; --nav-border:rgb(255 255 255 / 15%); --nav-button:#fff; --nav-button-ink:#111; }
+.header .desktop-nav,.header .menu-toggle { color:var(--nav-ink); transition:color .55s ease,border-color .55s ease; }
+.header .desktop-nav a:after { background:var(--nav-ink); }
+.header .nav-cta,.header .nav-cta:hover:not(:disabled) { background:var(--nav-button); color:var(--nav-button-ink); border-color:var(--nav-button); transition:background-color .55s ease,color .55s ease,border-color .55s ease,transform .25s ease; }
+.header .brand img { filter:grayscale(1) brightness(0); transition:filter .55s ease; }
+.header[data-theme="dark"] .brand img { filter:grayscale(1) brightness(0) invert(1); }
+.header .menu-toggle { border-color:var(--nav-border); }
+.header .mobile-nav.open { background:var(--nav-bg); color:var(--nav-ink); border-color:var(--nav-border); transition:background-color .55s ease,color .55s ease; }
+.header .mobile-nav a { border-color:var(--nav-border); }
+@media(prefers-reduced-motion:reduce) { .header,.header.header-compact,.header .brand img,.header .desktop-nav,.header .menu-toggle,.header .nav-cta,.header .mobile-nav.open { transition:none; } }

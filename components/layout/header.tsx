@@ -6,11 +6,35 @@ import { navigation } from "@/lib/content";
 export function Header() {
   const [open, setOpen] = useState(false);
   const [compact, setCompact] = useState(false);
+  const [theme, setTheme] = useState("light");
+  const header = useRef<HTMLElement>(null);
   useEffect(() => {
-    const update = () => setCompact(window.scrollY > 70);
+    let frame = 0;
+    const sections = [...document.querySelectorAll<HTMLElement>("main #services, main .contact, main .scroll-portfolio, main .home-journal")];
+    const update = () => {
+      if (frame) return;
+      frame = requestAnimationFrame(() => {
+        frame = 0;
+        setCompact(window.scrollY > 70);
+        const sampleY = (header.current?.getBoundingClientRect().height || 70) / 2;
+        const section = sections.find(el => {
+          const rect = el.getBoundingClientRect();
+          return rect.top <= sampleY && rect.bottom > sampleY;
+        });
+        setTheme(section ? (section.matches("#services, .contact") ? "dark" : "soft") : "light");
+      });
+    };
     update();
     window.addEventListener("scroll", update, { passive: true });
-    return () => window.removeEventListener("scroll", update);
+    window.addEventListener("resize", update);
+    const resize = new ResizeObserver(update);
+    if (document.querySelector("main")) resize.observe(document.querySelector("main")!);
+    return () => {
+      cancelAnimationFrame(frame);
+      resize.disconnect();
+      window.removeEventListener("scroll", update);
+      window.removeEventListener("resize", update);
+    };
   }, []);
   const button = useRef<HTMLButtonElement>(null);
   useEffect(() => {
@@ -24,7 +48,7 @@ export function Header() {
     return () => window.removeEventListener("keydown", close);
   }, [open]);
   return (
-    <header className={`header${compact ? " header-compact" : ""}`}>
+    <header ref={header} data-theme={theme} className={`header${compact ? " header-compact" : ""}`}>
       <Logo />
       <nav className="desktop-nav" aria-label="Main navigation">
         {navigation.map(([name, id]) => (
