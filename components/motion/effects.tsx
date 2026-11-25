@@ -56,6 +56,21 @@ export function Effects() {
           const distance = Math.max(1, heroScroll.offsetHeight - innerHeight);
           const fraction = media.matches ? 0 : Math.max(0, Math.min(1, -heroScroll.getBoundingClientRect().top / distance));
           hero.style.setProperty("--hero-progress", String(fraction));
+          const phase = (start: number, end: number) => {
+            const t = Math.max(0, Math.min(1, (fraction - start) / (end - start)));
+            return t * t * (3 - 2 * t);
+          };
+          hero.style.setProperty("--brand-intro", String(phase(.12, .28)));
+          hero.style.setProperty("--brand-fill", String(phase(.3, .62)));
+          hero.style.setProperty("--brand-trace", String(phase(.12, .4)));
+          hero.style.setProperty("--hero-copy-opacity", String(1 - phase(.02, .22)));
+          const whyProgress = media.matches ? 1 : phase(.65, .94);
+          hero.style.setProperty("--why-progress", String(whyProgress));
+          hero.dataset.whyVisible = String(whyProgress > 0);
+          const why = hero.querySelector<HTMLElement>(".hero-why");
+          if (why) why.inert = whyProgress === 0;
+          const copy = hero.querySelector<HTMLElement>(".hero-content");
+          if (copy) copy.inert = !media.matches && fraction >= .22;
         }
         layers.forEach(el => {
           const rect = el.getBoundingClientRect();
@@ -75,7 +90,36 @@ export function Effects() {
     window.addEventListener("resize", update);
     media.addEventListener("change", update);
     update();
+    // The introduction lives inside a pinned scene, so its DOM position is not
+    // its fully revealed scroll position. Resolve this anchor on the timeline.
+    const jumpToWhy = () => {
+      const why = document.getElementById("why-edifx");
+      if (!heroScroll || !why) return;
+      const top = media.matches
+        ? window.scrollY + why.getBoundingClientRect().top - 90
+        : window.scrollY + heroScroll.getBoundingClientRect().top
+          + Math.max(0, heroScroll.offsetHeight - innerHeight) * .96;
+      window.scrollTo({ top, behavior: "instant" });
+      update();
+    };
+    const followWhy = (event: MouseEvent) => {
+      if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      const link = (event.target as Element).closest<HTMLAnchorElement>("a[href]");
+      if (!link) return;
+      const url = new URL(link.href);
+      if (url.origin !== location.origin || url.pathname !== location.pathname || url.hash !== "#why-edifx") return;
+      event.preventDefault();
+      if (location.hash !== url.hash) history.pushState(null, "", url.hash);
+      jumpToWhy();
+    };
+    const followWhyHash = () => { if (location.hash === "#why-edifx") jumpToWhy(); };
+    document.addEventListener("click", followWhy);
+    window.addEventListener("hashchange", followWhyHash);
+    const anchorFrame = requestAnimationFrame(followWhyHash);
     return () => {
+      cancelAnimationFrame(anchorFrame);
+      document.removeEventListener("click", followWhy);
+      window.removeEventListener("hashchange", followWhyHash);
       observer?.disconnect();
       animations.forEach((a) => a.cancel());
       media.removeEventListener("change", setup);

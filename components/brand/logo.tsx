@@ -4,7 +4,8 @@ export function Logo() {
   return (
     <a className="brand brand-studios" href="/#home" aria-label="EDIFX Studios home">
       <span className="brand-studios-crop">
-        <Image src={site.logo} alt="EDIFX Studios" width={1672} height={941} sizes="340px" />
+        <Image className="wordmark-black" src={site.logo} alt="EDIFX Studios" width={3682} height={900} unoptimized />
+        <Image className="wordmark-white" src={site.logoWhite} alt="" aria-hidden="true" width={3682} height={900} unoptimized />
       </span>
     </a>
   );

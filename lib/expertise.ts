@@ -62,37 +62,6 @@ export const expertise = [
     ],
   },
   {
-    slug: "talking-head-video-editing",
-    title: "Talking Head Video Editing",
-    headline: "YOUR VOICE. CLEARER THAN EVER.",
-    image: "studio",
-    alt: "Microphone and recording studio equipment",
-    intro:
-      "Turn an interview, lesson or direct-to-camera recording into a focused story that feels natural to watch.",
-    why: "KEEP THE PERSON AT THE CENTER.",
-    story:
-      "Great talking-head editing supports the speaker rather than competing with them. We focus on the structure of the message, natural pauses and clear sound, using restrained graphics and supporting footage to make complex ideas easier to follow.",
-    points: [
-      [
-        "Clarity first",
-        "Remove distractions and repetition while keeping the speaker’s meaning and personality intact.",
-      ],
-      [
-        "Supporting visuals",
-        "Use B-roll, captions and simple graphics to explain key points when useful.",
-      ],
-      [
-        "Sound that supports the message",
-        "Balance dialogue and music so the voice remains the focus.",
-      ],
-    ],
-    projects: [
-      ["A Founder’s Perspective", "Interview concept", "studio"],
-      ["One Idea, Clearly Told", "Educational concept", "creator"],
-      ["The Conversation", "Podcast excerpt concept", "studio"],
-    ],
-  },
-  {
     slug: "event-video-editing",
     title: "Event Video Editing",
     headline: "THE MOMENT ENDS. THE FEELING STAYS.",
@@ -124,37 +93,6 @@ export const expertise = [
     ],
   },
   {
-    slug: "product-videos",
-    title: "Product Videos",
-    headline: "MAKE THE DETAILS IMPOSSIBLE TO MISS.",
-    image: "product",
-    alt: "Headphones photographed against a warm yellow background",
-    intro:
-      "Give your product a clear visual story, from its defining details to the way it fits into everyday life.",
-    why: "A PRODUCT STORY WITH A POINT OF VIEW.",
-    story:
-      "We build the edit around what makes the product interesting. Considered framing, precise cuts and a coherent color palette help direct attention to form, function and texture. Each creative choice should support the message, not distract from it.",
-    points: [
-      [
-        "Details that matter",
-        "Draw attention to materials, features and the moments that explain the product.",
-      ],
-      [
-        "A coherent visual world",
-        "Connect color, typography and sound to the brand’s identity.",
-      ],
-      [
-        "Made for the placement",
-        "Plan framing and pacing around the intended website, campaign or social platform.",
-      ],
-    ],
-    projects: [
-      ["Sound in Focus", "Audio product concept", "product"],
-      ["The Detail Edit", "Product close-up concept", "product"],
-      ["Everyday Design", "Lifestyle product concept", "product"],
-    ],
-  },
-  {
     slug: "ai-video-creation",
     title: "AI Video Creation",
     headline: "IMAGINE FURTHER. CREATE WITH INTENTION.",
@@ -180,12 +118,16 @@ export const expertise = [
       ],
     ],
     projects: [
-      ["Fluid Futures", "Motion exploration concept", "abstract"],
+      ["Giannis", "AI & creative exploration", "giannis"],
       ["Beyond the Frame", "Visual world concept", "abstract"],
       ["Light / Form", "Abstract campaign concept", "abstract"],
     ],
   },
 ] as const;
 
-// Add approved direct video URLs or /videos/... paths, keyed by "service-slug/Project Title".
-export const projectVideos: Record<string, string> = {};
+// Add approved YouTube links, direct video URLs or /videos/... paths, keyed by "service-slug/Project Title".
+export const projectVideos: Record<string, string> = {
+  "ai-video-creation/Giannis": "https://www.dropbox.com/scl/fi/iu6mr6td44vv0qlnjp2tc/Giannis.mp4?rlkey=nps0w5qbt7p09q9h27s4z6c0s&raw=1",
+  "social-media/Giannis": "https://www.dropbox.com/scl/fi/iu6mr6td44vv0qlnjp2tc/Giannis.mp4?rlkey=nps0w5qbt7p09q9h27s4z6c0s&raw=1",
+  "real-estate-video-editing/Real Estate Reel": "https://www.dropbox.com/scl/fi/ddlesltfvtaupfkq7xlz5/17624-NW-63rd-Ct.mp4?rlkey=n86p0c84a9d5q8ze4y7f3bx13&raw=1",
+};

@@ -1,17 +1,23 @@
 "use client";
-import { useRef } from "react";
+import { youtubeId } from "@/lib/video";
+import { YouTubeVideo } from "./youtube-video";
+import { useRef, useState } from "react";
 import { Icon } from "./icon";
 export function VideoButton({
   title,
   src = "",
+  portrait = false,
   className = "",
   children,
 }: {
   title: string;
   src?: string;
+  portrait?: boolean;
   className?: string;
   children: React.ReactNode;
 }) {
+  const [open, setOpen] = useState(false);
+  const youtube = youtubeId(src);
   const dialog = useRef<HTMLDialogElement>(null);
   const trigger = useRef<HTMLButtonElement>(null);
   const close = () => {
@@ -24,6 +30,7 @@ export function VideoButton({
         ref={trigger}
         className={className}
         onClick={() => {
+          setOpen(true);
           dialog.current?.showModal();
           const video = dialog.current?.querySelector("video");
           if (video) void video.play().catch(() => { /* Native controls remain available. */ });
@@ -34,8 +41,10 @@ export function VideoButton({
       </button>
       <dialog
         ref={dialog}
+        className={`screening-dialog${youtube || portrait ? " screening-dialog-portrait" : ""}`}
         aria-labelledby={`video-${title.replace(/\W/g, "")}`}
         onClose={() => {
+          setOpen(false);
           dialog.current?.querySelector("video")?.pause();
           trigger.current?.focus();
         }}
@@ -54,8 +63,11 @@ export function VideoButton({
           </button>
           <span className="eyebrow">EDIFX / SCREENING ROOM</span>
           <h2 id={`video-${title.replace(/\W/g, "")}`}>{title}</h2>
-          {src ? (
-            <video controls preload="none" playsInline src={src} />
+          {youtube ? (open && <YouTubeVideo id={youtube} title={title} autoPlay />) : src ? (
+            <video controls preload="none" playsInline src={src} onLoadedMetadata={(event) => {
+              const video = event.currentTarget;
+              dialog.current?.classList.toggle("screening-dialog-portrait", video.videoHeight > video.videoWidth);
+            }} />
           ) : (
             <>
               <div className="placeholder-play">

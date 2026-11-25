@@ -32,7 +32,7 @@ export function HeroVideo({ src }: { src: string }) {
         <div className="hero-depth-layer hero-depth-palms"><Image src="/images/hero/palms.png" alt="" fill sizes="100vw" onError={() => setSceneFailed(true)} /></div>
       </>}
     </div>}
-    {src && !failed && <video ref={video} className="hero-image hero-video" src={src} muted loop playsInline preload="none" poster="/images/villa.jpg" aria-label="EDIFX showreel" onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} onError={() => setFailed(true)} />}
+    {src && !failed && <video ref={video} className="hero-image hero-video" src={src} muted loop playsInline preload="none" poster="/images/showreel-poster.jpg" aria-label="EDIFX showreel" onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} onError={() => setFailed(true)} />}
     {src && !failed && <button className="hero-video-control" onClick={toggle} aria-label={playing ? "Pause showreel" : "Play showreel"}>{playing ? <Pause size={17} /> : <Play size={17} />}<span>{playing ? "Pause" : "Play"}</span></button>}
   </>;
 }

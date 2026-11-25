@@ -1,3 +1,6 @@
+import { pageMetadata, businessSchema, serviceFaqs } from "@/lib/seo";
+import { Award, UsersRound, Zap, CalendarCheck, Layers } from "lucide-react";
+import { HeroBrandReveal } from "@/components/sections/hero-brand-reveal";
 import { TextReveal } from "@/components/motion/text-reveal";
 import { ScrollPortfolio } from "@/components/sections/scroll-portfolio";
 import { posts } from "@/lib/blog";
@@ -9,31 +12,12 @@ import { Icon } from "@/components/ui/icon";
 import { HeroVideo } from "@/components/sections/hero-video";
 import { Reels } from "@/components/sections/reels";
 import { Effects } from "@/components/motion/effects";
-import { services, steps, plans } from "@/lib/content";
+import { ProcessSteps } from "@/components/sections/process-steps";
+import { services, plans } from "@/lib/content";
 import { site } from "@/lib/site-config";
+export const metadata = pageMetadata("/", site.title, site.description);
 export default function Home() {
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "Organization",
-        "@id": site.url ? `${site.url}/#organization` : "#organization",
-        name: site.name,
-        ...(site.url ? { url: site.url } : {}),
-        ...(site.email ? { email: site.email } : {}),
-      },
-      {
-        "@type": "Service",
-        name: "Real Estate Video Editing",
-        serviceType: "Video editing",
-        provider: {
-          "@id": site.url ? `${site.url}/#organization` : "#organization",
-        },
-        description:
-          "Cinematic video editing for real estate, brands and content creators.",
-      },
-    ],
-  };
+  const jsonLd = businessSchema();
   return (
     <>
       <a href="#main" className="skip-link">
@@ -53,8 +37,8 @@ export default function Home() {
               <h1 id="hero-title"><TextReveal text={"Visuals that\nmove people."} />
               </h1>
               <p>
-                Cinematic video editing for real estate,
-                <br className="desktop-break" /> brands and content creators.
+                Cinematic real estate and event video editing,
+                <br className="desktop-break" /> for brands and content creators.
               </p>
               <div className="hero-actions">
                 <a className="button primary" href="#contact">
@@ -63,7 +47,24 @@ export default function Home() {
 
               </div>
             </div>
-            <div className="hero-outline" aria-hidden="true">EDIFX</div>
+            <HeroBrandReveal />
+            <section id="why-edifx" className="hero-why" aria-labelledby="hero-why-title">
+              <span className="eyebrow">Why EDIFX</span>
+              <h2 id="hero-why-title">We don’t just edit.<br /><span>We make it unforgettable.</span></h2>
+              <p>Every frame has a purpose. Every cut tells a story. Every detail makes a difference.<br className="why-desktop-break" /> From raw footage to refined visuals, we turn your vision into an experience worth watching.</p>
+              <ul className="why-highlights" aria-label="Why choose EDIFX">
+                {[
+                  { icon: Award, title: "3+ Years", detail: "of Experience" },
+                  { icon: UsersRound, title: "10+", detail: "Repeat Clients" },
+                  { icon: Zap, title: "AI-Powered", detail: "Editing Workflow" },
+                  { icon: CalendarCheck, title: "On-Time", detail: "Delivery, Always" },
+                  { icon: Layers, title: "End-to-End", detail: "Editing & Post-Production" },
+                ].map(({ icon: HighlightIcon, title, detail }) => (
+                  <li key={title}><HighlightIcon aria-hidden="true" strokeWidth={1.8} /><div><strong>{title}</strong><span>{detail}</span></div></li>
+                ))}
+              </ul>
+              <div className="studio-links"><a className="button primary" href="/portfolio">Explore our work ↗</a><a className="text-link" href="#services">Our services ↓</a></div>
+            </section>
             <div className="hero-bottom">
               <span>THE ART OF EVERY FRAME.</span>
               <span className="hero-bottom-center">
@@ -76,14 +77,13 @@ export default function Home() {
             </span>
           </section>
           </div>
-          <section className="studio-manifesto section"><span className="eyebrow">Why EDIFX</span><div><h2><TextReveal text="Your footage has a story. Let’s find what moves people. Thoughtful editing, a clear vision and a creative partner by your side." /></h2><a className="text-link" href="/portfolio">Discover our work ↗</a></div></section>
-          <section className="story-collage" aria-label="The art of editing"><h2><TextReveal text={"This is more than\nvideo editing."} /></h2><div className="story-photos">{["interior", "creator", "event", "product"].map((image,i) => <div className={`story-photo story-photo-${i}`} data-parallax={i % 2 ? "-0.1" : "0.12"} key={image}><Image src={`/images/${image}.jpg`} alt={["Light-filled architectural interior", "Creator at work", "A live event", "Product detail"][i]} fill sizes="(max-width:700px) 40vw, 24vw" /></div>)}</div><p><TextReveal text="It’s about atmosphere. Connection. A different perspective. We turn the moments you capture into stories worth watching." /></p></section>
+
           <section className="section work-section" id="work">
             <Reels />
           </section>
           <ScrollPortfolio />
           <section className="audience" aria-label="Who we work with">
-            <span>
+n            <span>
               MADE FOR PEOPLE{" "}
               <br />
               WITH A VISION.
@@ -105,7 +105,7 @@ export default function Home() {
           <section className="section" id="services">
             <div className="section-heading" data-reveal>
               <div>
-                <span className="eyebrow">01 / OUR EXPERTISE</span>
+                <span className="eyebrow">OUR EXPERTISE</span>
                 <h2>
                   YOUR VISION.
                   <br />
@@ -118,13 +118,13 @@ export default function Home() {
                 Visuals that do more than look good.
               </p>
             </div>
-            <div className="editorial-services">{[{title:"Real Estate",slug:"real-estate-video-editing",description:"Make every space feel like a possibility. Cinematic pacing, natural color and a story that brings the property to life."}, ...services].map((service,i) => <a className="editorial-service" href={`/portfolio#${service.slug}`} key={service.slug}><span className="service-number">{i+1}</span><p>{service.description}</p><h3>{service.title.replace(" Video Editing", "").replace(" Videos", "").replace(" Creation", "")}</h3><span className="editorial-service-arrow" aria-hidden="true">↗</span></a>)}</div>
+            <div className="editorial-services">{[{title:"Real Estate Video Editing",slug:"real-estate-video-editing",description:"Make every space feel like a possibility. Cinematic pacing, natural color and a story that brings the property to life."}, ...services].map((service,i) => <a className="editorial-service" href={`/portfolio#${service.slug}`} key={service.slug}><span className="service-hover-scene" aria-hidden="true"><Image src={`/images/${["property", "studio", "event", "abstract"][i]}.jpg`} alt="" fill sizes="100vw" /><span className="service-image-shade" /><span className="service-black-curtain" /></span><span className="service-number">{i+1}</span><p>{service.description}</p><h3>{service.title}</h3><span className="editorial-service-arrow" aria-hidden="true">↗</span></a>)}</div>
             <div className="service-outro"><p data-ink>From a single frame to the final film. We help your audience see it, feel it, and remember it.</p><a className="button secondary" href="/#contact">Start your story ↗</a></div>
           </section>
           <section className="section" id="process">
             <div className="section-heading" data-reveal>
               <div>
-                <span className="eyebrow">03 / THE PROCESS</span>
+                <span className="eyebrow">THE PROCESS</span>
                 <h2>
                   GREAT WORK.
                   <br />
@@ -136,29 +136,29 @@ export default function Home() {
                 <br />
                 Clear, collaborative, considered.
               </p>
+              <div className="process-toolkit" aria-label="Our editing software">
+                <span className="eyebrow">OUR EDITING TOOLKIT</span>
+                <ul className="software-list">
+                  {[
+                    { name: "Premiere Pro", image: "premiere-pro.svg" },
+                    { name: "After Effects", image: "after-effects.svg" },
+                    { name: "Final Cut Pro", image: "final-cut-pro.png" },
+                  ].map((app) => (
+                    <li key={app.name}>
+                      <div className="software-icon"><Image src={`/images/software/${app.image}`} alt="" width={64} height={64} /></div>
+                      <span>{app.name}</span>
+                    </li>
+                  ))}
+                </ul>
+                <label className="software-pause"><input type="checkbox" /> Pause animation</label>
+              </div>
             </div>
-            <div className="process-grid">
-              {steps.map((step, i) => (
-                <article
-                  className="process-card"
-                  key={step.title}
-                  data-reveal
-                  data-delay={i * 70}
-                >
-                  <div className="process-top">
-                    <Icon name={step.icon} />
-                    <span>0{i + 1}</span>
-                  </div>
-                  <h3>{step.title}</h3>
-                  <p>{step.description}</p>
-                </article>
-              ))}
-            </div>
+            <ProcessSteps />
           </section>
           <section className="section pricing-section" id="pricing">
             <div className="section-heading" data-reveal>
               <div>
-                <span className="eyebrow">04 / THE INVESTMENT</span>
+                <span className="eyebrow">THE INVESTMENT</span>
                 <h2>
                   THE RIGHT EDIT.
                   <br />
@@ -215,7 +215,14 @@ export default function Home() {
               before your project begins.
             </p>
           </section>
-          <section className="home-journal section"><div className="journal-heading"><h2>Behind<br /><span>the edit.</span></h2><div><p>Ideas, practical guides and a closer look at the craft of visual storytelling.</p><a className="button primary" href="/blog">Visit our blog ↗</a></div></div>{posts.slice(0,2).map(post => <article className="journal-row" key={post.slug}><div><span className="eyebrow">{post.category}</span><h3>{post.title}</h3><p>{post.excerpt}</p><a className="button secondary" href={`/blog/${post.slug}`}>Read more ↗</a></div><a className="journal-image" href={`/blog/${post.slug}`}><Image src={`/images/${post.image}.jpg`} alt={post.alt} fill sizes="(max-width:700px) 90vw, 50vw" /></a></article>)}</section>
+          <section className="section editing-faq" aria-labelledby="editing-faq-title">
+            <span className="eyebrow">REMOTE EDITING. PERSONAL COLLABORATION.</span>
+            <h2 id="editing-faq-title">Video editing for clients<br /><span>across borders.</span></h2>
+            <p className="editing-faq-intro">Working with real estate professionals, event teams, brands and creators in the United States, Europe and Australia.</p>
+            {serviceFaqs.map(([question, answer]) => <details key={question}><summary>{question}</summary><p>{answer}</p></details>)}
+            <a className="text-link" href="/#contact">Discuss your video editing project ↗</a>
+          </section>
+          <section className="home-journal section"><div className="journal-heading"><h2>Behind<br /><span>the edit.</span></h2><div><p>Ideas, practical guides and a closer look at the craft of visual storytelling.</p><a className="button primary" href="/blog">Visit our blog ↗</a></div></div>{posts.slice(0,2).map(post => <article className="journal-row" key={post.slug}><div><span className="eyebrow">{post.category}</span><h3>{post.title}</h3><p>{post.excerpt}</p><a className="button secondary" href={`/blog#${post.slug}`}>Read more ↗</a></div><a className="journal-image" href={`/blog#${post.slug}`}><Image src={`/images/${post.image}.jpg`} alt={post.alt} fill sizes="(max-width:700px) 90vw, 50vw" /></a></article>)}</section>
           <section
             className="contact section"
             id="contact"
@@ -253,27 +260,12 @@ export default function Home() {
                     <Icon name="review" /> WhatsApp
                   </button>
                 )}
-                {site.email ? (
+                {site.email && (
                   <a className="button secondary" href={`mailto:${site.email}`}>
-                    <Icon name="mail" />
-                    Email Us <Icon name="arrow" />
+                    <Icon name="mail" /> Email Us <Icon name="arrow" />
                   </a>
-                ) : (
-                  <button
-                    className="button secondary"
-                    disabled
-                    aria-describedby="contact-note"
-                  >
-                    <Icon name="mail" />
-                    Email Us
-                  </button>
                 )}
               </div>
-              {(!site.email || !site.whatsapp) && (
-                <p id="contact-note" className="contact-note">
-                  Contact details will be available soon.
-                </p>
-              )}
             </div>
           </section>
         </main>
@@ -281,7 +273,6 @@ export default function Home() {
           <div className="footer-top">
             <div>
               <Logo />
-              <p>EDIT + FX. Visuals transformed.</p>
             </div>
             <a className="back-top" href="#home">
               BACK TO TOP ↑
@@ -289,7 +280,7 @@ export default function Home() {
           </div>
           <div className="footer-bottom">
             <span>
-              © {new Date().getFullYear()} EDIFX Visual Production. All rights
+              © {new Date().getFullYear()} EDIFX Studios. All rights
               reserved.
             </span>
             <span>EVERY FRAME. WITH INTENTION.</span>

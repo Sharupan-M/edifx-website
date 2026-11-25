@@ -24,7 +24,7 @@ export const metadata: Metadata = {
   title: site.title,
   description: site.description,
   ...(site.url
-    ? { metadataBase: new URL(site.url), alternates: { canonical: site.url } }
+    ? { metadataBase: new URL(site.url) }
     : {}),
   robots: { index: site.indexable, follow: site.indexable },
   openGraph: {

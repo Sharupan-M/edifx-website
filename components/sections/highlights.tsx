@@ -2,7 +2,7 @@
 import { useEffect, useRef, useState } from "react";
 import { PortfolioVideo } from "@/components/ui/portfolio-video";
 import { Icon } from "@/components/ui/icon";
-type Film = { title: string; category: string; image: string; src?: string };
+type Film = { title: string; category: string; image: string; src?: string; portrait?: boolean };
 export function Highlights({ films, portrait = false }: { films: Film[]; portrait?: boolean }) {
   const track = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState(0);
@@ -39,7 +39,7 @@ export function Highlights({ films, portrait = false }: { films: Film[]; portrai
   }
   return <div className={`highlights${portrait ? " highlights-portrait" : ""}`} role="region" aria-roledescription="carousel" aria-label="Real estate highlights" data-reveal>
     <div ref={track} className="highlights-track" onPlayCapture={e => { track.current?.querySelectorAll('video').forEach(v => { if (v !== e.target) v.pause(); }); }}>
-      {films.map((film, i) => <div className="highlight-slide" key={film.title} data-index={i} role="group" aria-roledescription="slide" aria-label={`${i + 1} of ${films.length}: ${film.title}`}><PortfolioVideo {...film} /></div>)}
+      {films.map((film, i) => <div className={`highlight-slide${(film.portrait ?? portrait) ? " highlight-slide-portrait" : ""}`} key={film.title} data-index={i} role="group" aria-roledescription="slide" aria-label={`${i + 1} of ${films.length}: ${film.title}`}><PortfolioVideo {...film} portrait={film.portrait ?? portrait} /></div>)}
     </div>
     <div className="highlights-controls"><button className="icon-button" aria-label="Previous highlight" disabled={active === 0} onClick={() => go(active - 1)}><Icon name="left" /></button><div className="highlights-progress" aria-label="Choose a highlight">{films.map((film, i) => <button key={film.title} aria-label={`Show ${film.title}`} aria-current={active === i ? 'true' : undefined} onClick={() => go(i)}><span /></button>)}</div><button className="icon-button" aria-label="Next highlight" disabled={active === films.length - 1} onClick={() => go(active + 1)}><Icon name="right" /></button></div>
   </div>;

@@ -35,4 +35,16 @@ export const posts = [
       ["Make feedback actionable", "Collect feedback into one list with timestamps and explain the intended result. Instead of asking for more energy everywhere, identify the sequence that feels slow and why. Confirm the final text, contact details and export requirements before approving delivery."],
     ],
   },
+  {
+    slug: "event-video-editing-highlights",
+    title: "Event video editing: make the highlights tell a story.",
+    category: "Event editing", image: "event", alt: "Live event crowd under stage lighting",
+    excerpt: "Turn a folder of event footage into a focused highlight film with a clear story, natural sound and purposeful pacing.",
+    sections: [
+      ["Start with the purpose of the film", "Decide whether the edit should celebrate an occasion, recap a brand event or promote the next one. Identify the intended audience and where they will watch. A short social teaser needs a different opening and structure from a longer event recap."],
+      ["Build a sequence around meaningful moments", "Organize the footage into arrivals, anticipation, key moments and reactions. Select a few moments that explain what made the event distinctive. Use wide shots to establish the setting, then bring viewers closer through faces, details and interactions."],
+      ["Let the audience hear the atmosphere", "Preserve useful live sound such as applause, a memorable spoken line or a crowd reaction. Balance it with music and clean dialogue where available. Avoid covering every moment with the same music level; changes in sound help the film feel connected to the occasion."],
+      ["Plan the deliverables before the first cut", "Confirm the highlight film length, any vertical social versions, required logos, speaker names and delivery deadline in the brief. Provide original video and audio files and identify must-include moments. EDIFX offers remote event video editing for clients in the US, Europe and Australia; share your brief to agree on the scope and review process."],
+    ],
+  },
 ];
