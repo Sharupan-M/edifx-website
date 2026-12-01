@@ -1,4 +1,4 @@
-const domain = (process.env.NEXT_PUBLIC_SITE_URL || "https://edifxstudios.com").replace(/\/$/, "");
+const domain = (process.env.NEXT_PUBLIC_SITE_URL || "https://www.mredifx.com").replace(/\/$/, "");
 export const site = {
   name: "EDIFX Studios",
   title: "Real Estate & Event Video Editing | EDIFX Studios",
