@@ -9,7 +9,7 @@ export const site = {
     !!domain &&
     process.env.SITE_INDEXABLE === "true" &&
     process.env.VERCEL_ENV !== "preview",
-  email: process.env.NEXT_PUBLIC_CONTACT_EMAIL || "",
+  email: process.env.NEXT_PUBLIC_CONTACT_EMAIL || "mredifx@gmail.com",
   whatsapp: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER?.replace(/\D/g, "") || "94741300401",
   logo: "/brand/edifx-wordmark-black.svg",
   logoWhite: "/brand/edifx-wordmark-white.svg",

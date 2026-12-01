@@ -722,3 +722,101 @@ dialog.screening-dialog .dialog-content video { width:100%; max-height:72svh; ob
  box-shadow:none !important;
 }
 #process .process-sequence { background:#fff; }
+
+/* Keep creator projects on one row, with horizontal browsing on smaller screens. */
+#youtube-video-editing .portfolio-grid {
+ display:grid;
+ grid-template-columns:none;
+ grid-auto-flow:column;
+ grid-auto-columns:calc((100% - 44px) / 3);
+ overflow-x:auto;
+ gap:22px;
+ scroll-snap-type:x proximity;
+ padding-bottom:14px;
+}
+#youtube-video-editing .portfolio-film { min-width:0; scroll-snap-align:start; }
+#youtube-video-editing .portfolio-caption h3 { overflow-wrap:anywhere; }
+@media(max-width:700px) {
+ #youtube-video-editing .portfolio-grid { grid-auto-columns:100%; }
+}
+
+/* Equal image and caption heights; widths follow the original video format. */
+.portfolio-featured-section .highlights { --film-height:min(480px,46vw); --film-caption-height:130px; }
+.portfolio-featured-section .highlight-slide {
+ flex:0 0 calc(var(--film-height) * 16 / 9);
+}
+.portfolio-featured-section .highlight-slide.highlight-slide-portrait {
+ flex-basis:calc(var(--film-height) * 9 / 16);
+}
+.portfolio-featured-section .highlight-slide:last-child { margin-right:0; }
+.portfolio-featured-section .portfolio-media { height:var(--film-height); }
+.portfolio-featured-section .portfolio-caption {
+ height:var(--film-caption-height); box-sizing:border-box; padding:18px;
+}
+.portfolio-featured-section .portfolio-caption h3 { font-size:22px; line-height:1.25; overflow-wrap:anywhere; }
+@media(max-width:600px) {
+ .portfolio-featured-section .highlights { --film-caption-height:145px; }
+ .portfolio-featured-section .portfolio-caption { padding:12px 8px; }
+ .portfolio-featured-section .portfolio-caption h3 { font-size:15px; }
+ .portfolio-featured-section .portfolio-caption .eyebrow { font-size:8px; letter-spacing:.05em; }
+}
+@media(max-width:600px) {
+ .portfolio-featured-section .highlights { --film-height:300px; }
+ .portfolio-featured-section .highlight-slide { flex-basis:88vw; }
+ .portfolio-featured-section .highlight-slide.highlight-slide-portrait { flex-basis:calc(var(--film-height) * 9 / 16); }
+}
+
+/* Preserve the existing three-column card size in one scrollable social row. */
+#social-media .portfolio-grid {
+ grid-template-columns:none;
+ grid-auto-flow:column;
+ grid-auto-columns:calc((100% - 44px) / 3);
+ overflow-x:auto;
+ scroll-snap-type:x proximity;
+ padding-bottom:14px;
+}
+#social-media .portfolio-film { min-width:0; scroll-snap-align:start; }
+@media(max-width:700px) {
+ #social-media .portfolio-grid { grid-auto-columns:100%; }
+}
+
+/* Contact details in the white footer, phone first and email second. */
+.footer-contact {
+ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:24px 40px;
+ padding:28px 0; margin:0; border-top:1px solid #ddd; font-style:normal;
+ color:#111; background:#fff;
+}
+.footer-contact > div { display:flex; flex-direction:column; gap:10px; min-width:0; }
+.footer-contact span { display:flex; align-items:center; gap:8px; font-size:10px; letter-spacing:.13em; text-transform:uppercase; color:#666; }
+.footer-contact a, .footer-contact p { margin:0; width:fit-content; font-size:14px; line-height:1.5; overflow-wrap:anywhere; text-decoration:none; }
+.footer-contact a:hover { text-decoration:underline; text-underline-offset:5px; }
+.footer-contact a:focus-visible { outline:2px solid #111; outline-offset:5px; }
+@media(max-width:600px) { .footer-contact { grid-template-columns:1fr; gap:24px; } }
+
+.footer-contact svg { width:15px; height:15px; flex-shrink:0; }
+
+/* Cinematic postproduction backdrop for the portfolio project invitation. */
+#home #contact::before,
+.portfolio-page .expertise-contact::before {
+ background:linear-gradient(90deg,#0009,#0007 50%,#0009),url('/images/cinematic-editing-suite.jpg') center / cover;
+}
+
+/* Consistent section rhythm without doubling the gaps between white sections. */
+#home { --section-space:clamp(48px,6vw,80px); --heading-space:clamp(28px,3vw,40px); }
+#home main > .section { padding-block:var(--section-space); }
+#home .hero-scroll + .work-section { padding-top:24px; }
+#home main > .audience { margin-block:0; padding-block:40px; }
+#home #services { margin-top:0; }
+#home .section-heading { margin-bottom:var(--heading-space); }
+#home #process .section-heading { margin-bottom:var(--heading-space); }
+#home #process + #pricing { padding-top:0; }
+#home #pricing + .editing-faq { padding-top:0; }
+#home .journal-heading { padding-bottom:var(--heading-space); }
+#home .service-outro { padding-block:40px 0; }
+#home footer { padding-top:48px; }
+@media(max-width:700px) {
+ #home main > .audience { padding-block:28px; }
+ #home .hero-scroll + .work-section { padding-top:16px; }
+ #home .service-outro { padding-top:28px; }
+ #home footer { padding-top:32px; }
+}

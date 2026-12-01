@@ -1,10 +1,10 @@
+import { FooterContact } from "@/components/layout/footer-contact";
 import { pageMetadata, businessSchema, serviceFaqs } from "@/lib/seo";
 import { Award, UsersRound, Zap, CalendarCheck, Layers } from "lucide-react";
 import { HeroBrandReveal } from "@/components/sections/hero-brand-reveal";
 import { TextReveal } from "@/components/motion/text-reveal";
 import { ScrollPortfolio } from "@/components/sections/scroll-portfolio";
 import { posts } from "@/lib/blog";
-import { ClientMarquee } from "@/components/sections/client-marquee";
 import Image from "next/image";
 import { Header } from "@/components/layout/header";
 import { Logo } from "@/components/brand/logo";
@@ -83,7 +83,7 @@ export default function Home() {
           </section>
           <ScrollPortfolio />
           <section className="audience" aria-label="Who we work with">
-n            <span>
+            <span>
               MADE FOR PEOPLE{" "}
               <br />
               WITH A VISION.
@@ -101,7 +101,6 @@ n            <span>
               Content creators
             </div>
           </section>
-          <ClientMarquee />
           <section className="section" id="services">
             <div className="section-heading" data-reveal>
               <div>
@@ -278,6 +277,7 @@ n            <span>
               BACK TO TOP ↑
             </a>
           </div>
+          <FooterContact />
           <div className="footer-bottom">
             <span>
               © {new Date().getFullYear()} EDIFX Studios. All rights
