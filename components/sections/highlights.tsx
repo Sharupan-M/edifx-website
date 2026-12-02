@@ -15,7 +15,9 @@ export function Highlights({ films, portrait = false }: { films: Film[]; portrai
       });
     }, { root: el, threshold: [.1, .6] });
     Array.from(el.children).forEach(child => observer.observe(child));
-    const updateActive = () => {
+    let frame = 0;
+    const measureActive = () => {
+      frame = 0;
       const left = el.getBoundingClientRect().left;
       let nearest = 0, distance = Infinity;
       Array.from(el.children).forEach((child, i) => {
@@ -24,13 +26,14 @@ export function Highlights({ films, portrait = false }: { films: Film[]; portrai
       });
       setActive(nearest);
     };
+    const updateActive = () => { if (!frame) frame = requestAnimationFrame(measureActive); };
     el.addEventListener('scroll', updateActive, { passive: true });
     updateActive();
     const visibility = new IntersectionObserver(([entry]) => {
       if (!entry.isIntersecting) el.querySelectorAll('video').forEach(v => v.pause());
     });
     visibility.observe(el);
-    return () => { observer.disconnect(); visibility.disconnect(); el.removeEventListener("scroll", updateActive); };
+    return () => { cancelAnimationFrame(frame); observer.disconnect(); visibility.disconnect(); el.removeEventListener("scroll", updateActive); };
   }, []);
   function go(index: number) {
     const el = track.current;
@@ -39,7 +42,7 @@ export function Highlights({ films, portrait = false }: { films: Film[]; portrai
   }
   return <div className={`highlights${portrait ? " highlights-portrait" : ""}`} role="region" aria-roledescription="carousel" aria-label="Real estate highlights" data-reveal>
     <div ref={track} className="highlights-track" onPlayCapture={e => { track.current?.querySelectorAll('video').forEach(v => { if (v !== e.target) v.pause(); }); }}>
-      {films.map((film, i) => <div className={`highlight-slide${(film.portrait ?? portrait) ? " highlight-slide-portrait" : ""}`} key={film.title} data-index={i} role="group" aria-roledescription="slide" aria-label={`${i + 1} of ${films.length}: ${film.title}`}><PortfolioVideo {...film} portrait={film.portrait ?? portrait} /></div>)}
+      {films.map((film, i) => <div className={`highlight-slide${(film.portrait ?? portrait) ? " highlight-slide-portrait" : ""}`} key={film.title} data-index={i} role="group" aria-roledescription="slide" aria-label={`${i + 1} of ${films.length}: ${film.title}`}><PortfolioVideo {...film} warm={Math.abs(i - active) <= 1} portrait={film.portrait ?? portrait} /></div>)}
     </div>
     <div className="highlights-controls"><button className="icon-button" aria-label="Previous highlight" disabled={active === 0} onClick={() => go(active - 1)}><Icon name="left" /></button><div className="highlights-progress" aria-label="Choose a highlight">{films.map((film, i) => <button key={film.title} aria-label={`Show ${film.title}`} aria-current={active === i ? 'true' : undefined} onClick={() => go(i)}><span /></button>)}</div><button className="icon-button" aria-label="Next highlight" disabled={active === films.length - 1} onClick={() => go(active + 1)}><Icon name="right" /></button></div>
   </div>;

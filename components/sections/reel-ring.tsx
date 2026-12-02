@@ -126,7 +126,7 @@ export function ReelRing({ films }: { films: Film[] }) {
             zIndex: 10 - Math.round(distance * 2),
             opacity: distance > 2.6 ? 0 : Math.max(.25, 1 - distance * .24),
           } as CSSProperties} role="group" aria-roledescription="slide" aria-label={`${i+1} of ${films.length}: ${film.title}`} aria-hidden={distance > 2.6} inert={distance > 2.6}>
-          <PortfolioVideo {...film} posterOnly />
+          <PortfolioVideo {...film} posterOnly warm={distance <= 1.5} />
           {i === active ? <VideoButton portrait title={`Play ${film.title}`} src={film.src} className="reel-card-open"><span className="reel-card-play"><Icon name="play" /></span><span className="reel-card-watch">{film.src ? "Watch reel" : "Preview reel"}</span></VideoButton> : <button className="reel-card-open" aria-label={`Center ${film.title}`} onClick={() => select(i)}><span className="reel-card-watch">View reel</span></button>}
 
         </div>})}

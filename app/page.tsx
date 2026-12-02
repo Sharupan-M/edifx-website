@@ -5,7 +5,7 @@ import { HeroBrandReveal } from "@/components/sections/hero-brand-reveal";
 import { TextReveal } from "@/components/motion/text-reveal";
 import { ScrollPortfolio } from "@/components/sections/scroll-portfolio";
 import { posts } from "@/lib/blog";
-import Image from "next/image";
+import Image from "@/components/ui/scroll-image";
 import { Header } from "@/components/layout/header";
 import { Logo } from "@/components/brand/logo";
 import { Icon } from "@/components/ui/icon";
@@ -117,7 +117,7 @@ export default function Home() {
                 Visuals that do more than look good.
               </p>
             </div>
-            <div className="editorial-services">{[{title:"Real Estate Video Editing",slug:"real-estate-video-editing",description:"Make every space feel like a possibility. Cinematic pacing, natural color and a story that brings the property to life."}, ...services].map((service,i) => <a className="editorial-service" href={`/portfolio#${service.slug}`} key={service.slug}><span className="service-hover-scene" aria-hidden="true"><Image src={`/images/${["property", "studio", "event", "abstract"][i]}.jpg`} alt="" fill sizes="100vw" /><span className="service-image-shade" /><span className="service-black-curtain" /></span><span className="service-number">{i+1}</span><p>{service.description}</p><h3>{service.title}</h3><span className="editorial-service-arrow" aria-hidden="true">↗</span></a>)}</div>
+            <div className="editorial-services">{[{title:"Real Estate Video Editing",slug:"real-estate-video-editing",description:"Make every space feel like a possibility. Cinematic pacing, natural color and a story that brings the property to life."}, ...services].map((service,i) => <a className="editorial-service" href={`/portfolio#${service.slug}`} key={service.slug}><span className="service-hover-scene" aria-hidden="true"><Image src={`/images/${["property", "studio", "event", "abstract"][i]}.webp`} alt="" fill sizes="100vw" /><span className="service-image-shade" /><span className="service-black-curtain" /></span><span className="service-number">{i+1}</span><p>{service.description}</p><h3>{service.title}</h3><span className="editorial-service-arrow" aria-hidden="true">↗</span></a>)}</div>
             <div className="service-outro"><p data-ink>From a single frame to the final film. We help your audience see it, feel it, and remember it.</p><a className="button secondary" href="/#contact">Start your story ↗</a></div>
           </section>
           <section className="section" id="process">
@@ -141,7 +141,7 @@ export default function Home() {
                   {[
                     { name: "Premiere Pro", image: "premiere-pro.svg" },
                     { name: "After Effects", image: "after-effects.svg" },
-                    { name: "Final Cut Pro", image: "final-cut-pro.png" },
+                    { name: "Final Cut Pro", image: "final-cut-pro.webp" },
                   ].map((app) => (
                     <li key={app.name}>
                       <div className="software-icon"><Image src={`/images/software/${app.image}`} alt="" width={64} height={64} /></div>
@@ -221,7 +221,7 @@ export default function Home() {
             {serviceFaqs.map(([question, answer]) => <details key={question}><summary>{question}</summary><p>{answer}</p></details>)}
             <a className="text-link" href="/#contact">Discuss your video editing project ↗</a>
           </section>
-          <section className="home-journal section"><div className="journal-heading"><h2>Behind<br /><span>the edit.</span></h2><div><p>Ideas, practical guides and a closer look at the craft of visual storytelling.</p><a className="button primary" href="/blog">Visit our blog ↗</a></div></div>{posts.slice(0,2).map(post => <article className="journal-row" key={post.slug}><div><span className="eyebrow">{post.category}</span><h3>{post.title}</h3><p>{post.excerpt}</p><a className="button secondary" href={`/blog#${post.slug}`}>Read more ↗</a></div><a className="journal-image" href={`/blog#${post.slug}`}><Image src={`/images/${post.image}.jpg`} alt={post.alt} fill sizes="(max-width:700px) 90vw, 50vw" /></a></article>)}</section>
+          <section className="home-journal section"><div className="journal-heading"><h2>Behind<br /><span>the edit.</span></h2><div><p>Ideas, practical guides and a closer look at the craft of visual storytelling.</p><a className="button primary" href="/blog">Visit our blog ↗</a></div></div>{posts.slice(0,2).map(post => <article className="journal-row" key={post.slug}><div><span className="eyebrow">{post.category}</span><h3>{post.title}</h3><p>{post.excerpt}</p><a className="button secondary" href={`/blog#${post.slug}`}>Read more ↗</a></div><a className="journal-image" href={`/blog#${post.slug}`}><Image src={`/images/${post.image}.webp`} alt={post.alt} fill sizes="(max-width:700px) 90vw, 50vw" /></a></article>)}</section>
           <section
             className="contact section"
             id="contact"

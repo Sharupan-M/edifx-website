@@ -207,7 +207,7 @@ h2[data-ink],p[data-ink] { color:#111; background:linear-gradient(90deg,#111 var
 .journal-image { position:relative; min-height:350px; }
 .journal-image img { object-fit:cover; }
 .contact { margin:0 -5.56%; border-radius:0; min-height:640px; display:flex; align-items:center; justify-content:center; text-align:center; position:relative; isolation:isolate; overflow:hidden; }
-.contact:before { display:block; content:""; position:absolute; inset:0; width:auto; height:auto; background:linear-gradient(#0004,#0008),url('/images/studio.jpg') center/cover; transform:none; z-index:-1; }
+.contact:before { display:block; content:""; position:absolute; inset:0; width:auto; height:auto; background:linear-gradient(#0004,#0008),url('/images/studio.webp') center/cover; transform:none; z-index:-1; }
 .contact h2 { font-size:clamp(42px,5vw,72px); }
 .contact-actions { justify-content:center; }
 footer { padding-top:70px; }
@@ -798,7 +798,7 @@ dialog.screening-dialog .dialog-content video { width:100%; max-height:72svh; ob
 /* Cinematic postproduction backdrop for the portfolio project invitation. */
 #home #contact::before,
 .portfolio-page .expertise-contact::before {
- background:linear-gradient(90deg,#0009,#0007 50%,#0009),url('/images/cinematic-editing-suite.jpg') center / cover;
+ background:linear-gradient(90deg,#0009,#0007 50%,#0009),url('/images/cinematic-editing-suite.webp') center / cover;
 }
 
 /* Consistent section rhythm without doubling the gaps between white sections. */
@@ -819,4 +819,15 @@ dialog.screening-dialog .dialog-content video { width:100%; max-height:72svh; ob
  #home .hero-scroll + .work-section { padding-top:16px; }
  #home .service-outro { padding-top:28px; }
  #home footer { padding-top:32px; }
+}
+
+/* Tiny image previews retain the composition while nearby media is loading. */
+.scroll-image {
+  transition: filter 320ms ease-out;
+}
+.scroll-image[data-image-ready="false"] { filter: blur(3px); }
+.scroll-image[data-image-ready="true"] { filter: blur(0); }
+.video-poster-preview { pointer-events: none; }
+@media (prefers-reduced-motion: reduce) {
+  .scroll-image { transition: none; }
 }

@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import Image from "next/image";
+import Image from "@/components/ui/scroll-image";
 import { posts } from "@/lib/blog";
 
 export function BlogPosts() {
@@ -24,7 +24,7 @@ export function BlogPosts() {
   return <section ref={list} className="section journal-posts" aria-label="Latest articles">
     {posts.map((post, index) => <details className="journal-post" id={post.slug} key={post.slug}>
       <summary className="journal-post-summary">
-        <div className="journal-post-image"><Image src={`/images/${post.image}.jpg`} alt={post.alt} fill sizes="(max-width: 700px) 90vw, 40vw" /></div>
+        <div className="journal-post-image"><Image src={`/images/${post.image}.webp`} alt={post.alt} fill sizes="(max-width: 700px) 90vw, 40vw" /></div>
         <div className="journal-post-copy">
           <span className="eyebrow">{String(index + 1).padStart(2, "0")} / {post.category}</span>
           <h2>{post.title}</h2>

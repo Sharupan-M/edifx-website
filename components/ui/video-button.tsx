@@ -33,7 +33,7 @@ export function VideoButton({
           setOpen(true);
           dialog.current?.showModal();
           const video = dialog.current?.querySelector("video");
-          if (video) void video.play().catch(() => { /* Native controls remain available. */ });
+          if (video) { video.src = src; void video.play().catch(() => { /* Native controls remain available. */ }); }
         }}
         aria-label={title}
       >
@@ -64,7 +64,7 @@ export function VideoButton({
           <span className="eyebrow">EDIFX / SCREENING ROOM</span>
           <h2 id={`video-${title.replace(/\W/g, "")}`}>{title}</h2>
           {youtube ? (open && <YouTubeVideo id={youtube} title={title} autoPlay />) : src ? (
-            <video controls preload="none" playsInline src={src} onLoadedMetadata={(event) => {
+            <video controls preload="none" playsInline src={open ? src : undefined} onLoadedMetadata={(event) => {
               const video = event.currentTarget;
               dialog.current?.classList.toggle("screening-dialog-portrait", video.videoHeight > video.videoWidth);
             }} />

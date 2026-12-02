@@ -47,38 +47,48 @@ export function Effects() {
     const heroScroll = document.querySelector<HTMLElement>(".hero-scroll");
     const layers = [...document.querySelectorAll<HTMLElement>("[data-parallax]")];
     const ink = [...document.querySelectorAll<HTMLElement>("[data-ink]")];
+    const why = hero?.querySelector<HTMLElement>(".hero-why");
+    const copy = hero?.querySelector<HTMLElement>(".hero-content");
+    let lastHeroProgress = -1;
+    let lastReducedMotion = media.matches;
     let frame = 0;
     const update = () => {
-      cancelAnimationFrame(frame);
+      if (frame) return;
       frame = requestAnimationFrame(() => {
+        frame = 0;
         const height = document.documentElement.scrollHeight - innerHeight;
+        // Read geometry before changing styles to avoid repeated forced layouts.
+        const layerBounds = layers.map(el => el.getBoundingClientRect());
+        const inkBounds = ink.map(el => el.getBoundingClientRect());
         if (hero && heroScroll) {
           const distance = Math.max(1, heroScroll.offsetHeight - innerHeight);
           const fraction = media.matches ? 0 : Math.max(0, Math.min(1, -heroScroll.getBoundingClientRect().top / distance));
-          hero.style.setProperty("--hero-progress", String(fraction));
-          const phase = (start: number, end: number) => {
-            const t = Math.max(0, Math.min(1, (fraction - start) / (end - start)));
-            return t * t * (3 - 2 * t);
-          };
-          hero.style.setProperty("--brand-intro", String(phase(.12, .28)));
-          hero.style.setProperty("--brand-fill", String(phase(.3, .62)));
-          hero.style.setProperty("--brand-trace", String(phase(.12, .4)));
-          hero.style.setProperty("--hero-copy-opacity", String(1 - phase(.02, .22)));
-          const whyProgress = media.matches ? 1 : phase(.65, .94);
-          hero.style.setProperty("--why-progress", String(whyProgress));
-          hero.dataset.whyVisible = String(whyProgress > 0);
-          const why = hero.querySelector<HTMLElement>(".hero-why");
-          if (why) why.inert = whyProgress === 0;
-          const copy = hero.querySelector<HTMLElement>(".hero-content");
-          if (copy) copy.inert = !media.matches && fraction >= .22;
+          if (fraction !== lastHeroProgress || media.matches !== lastReducedMotion) {
+            lastReducedMotion = media.matches;
+            lastHeroProgress = fraction;
+            hero.style.setProperty("--hero-progress", String(fraction));
+            const phase = (start: number, end: number) => {
+              const t = Math.max(0, Math.min(1, (fraction - start) / (end - start)));
+              return t * t * (3 - 2 * t);
+            };
+            hero.style.setProperty("--brand-intro", String(phase(.12, .28)));
+            hero.style.setProperty("--brand-fill", String(phase(.3, .62)));
+            hero.style.setProperty("--brand-trace", String(phase(.12, .4)));
+            hero.style.setProperty("--hero-copy-opacity", String(1 - phase(.02, .22)));
+            const whyProgress = media.matches ? 1 : phase(.65, .94);
+            hero.style.setProperty("--why-progress", String(whyProgress));
+            hero.dataset.whyVisible = String(whyProgress > 0);
+            if (why) why.inert = whyProgress === 0;
+            if (copy) copy.inert = !media.matches && fraction >= .22;
+          }
         }
-        layers.forEach(el => {
-          const rect = el.getBoundingClientRect();
+        layers.forEach((el, index) => {
+          const rect = layerBounds[index];
           const shift = media.matches ? 0 : Math.max(-90, Math.min(90, (innerHeight / 2 - rect.top - rect.height / 2) * Number(el.dataset.parallax)));
           el.style.setProperty("--layer-y", `${shift}px`);
         });
-        ink.forEach(el => {
-          const rect = el.getBoundingClientRect();
+        ink.forEach((el, index) => {
+          const rect = inkBounds[index];
           const fraction = media.matches ? 1 : Math.max(0, Math.min(1, (innerHeight * .88 - rect.top) / (innerHeight * .5)));
           el.style.setProperty("--ink-progress", `${fraction * 100}%`);
         });
